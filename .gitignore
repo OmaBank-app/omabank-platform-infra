@@ -1,0 +1,18 @@
+# Terraform
+terraform/.terraform/
+terraform/**/.terraform/
+terraform/**/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/**/*.tfstate
+terraform/*.tfstate.backup
+terraform/**/*.tfstate.backup
+terraform/**/*.tfvars
+!terraform/**/terraform.tfvars.example
+*.tfstate
+*.tfstate.*
+*.tfvars
+!variables.tfvars.example
+.terraform/
+.terraform.lock.hcl
+!terraform.tfvars.example
+*terraform.tfvars
