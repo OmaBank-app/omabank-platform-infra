@@ -1,6 +1,30 @@
 repos:
-  - repo: https://github.com/aquasecurity/tfsec
-    rev: v1.28.1
+  # Terraform Security & Quality
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.96.1
     hooks:
-      - id: tfsec
-        args: ["--minimum-severity", "HIGH"]
+      - id: terraform_fmt
+        name: "TF | Format check"
+      - id: terraform_validate
+        name: "TF | Validate syntax"
+      - id: terraform_trivy
+        name: "TF | Security scan (Trivy)"
+        args:
+          - --args=--severity=HIGH,CRITICAL
+
+  # Secret & Code Quality
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: detect-private-key
+        name: "SEC | Detect private keys"
+      - id: check-merge-conflict
+        name: "GIT | No merge conflicts"
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+        args: ["--unsafe"]
+      - id: check-json
+      - id: no-commit-to-branch
+        args: ["--branch", "main"]
+        name: "GIT | Block direct push to main"

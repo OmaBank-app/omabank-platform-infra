@@ -1,0 +1,5 @@
+# Accepted Risk 1: Key Vault open to allow Microsoft-hosted Azure DevOps runners (Student Sandbox)
+AVD-AZU-0013
+
+# Accepted Risk 2: AKS API server open to public internet due to dynamic local IP
+AVD-AZU-0041
